@@ -11,7 +11,7 @@ MCP-сервер для **Jira**, **Confluence**, **Insight (Assets)** и **Zeph
   "mcpServers": {
     "jira": {
       "command": "npx",
-      "args": ["-y", "github:CynepHy6/mcp-atlas#semver:^1"],
+      "args": ["-y", "@cynephy6/mcp-atlas@^1"],
       "env": {
         "JIRA_HOST": "https://jira.example.com",
         "JIRA_USERNAME": "your_login",
@@ -42,6 +42,10 @@ Insight и Zephyr используют те же `JIRA_*`, отдельных п
 
 ### Версия в `args`
 
+`@cynephy6/mcp-atlas@^1` выбирает версию из npm в пределах v1. Для фиксации используйте `@cynephy6/mcp-atlas@1.11.0`.
+
+#### Установка из GitHub
+
 `npx` скачивает пакет из GitHub по адресу `github:CynepHy6/mcp-atlas`. Суффикс после `#` выбирает, **какую версию** установить:
 
 - каждый релиз помечен git-тегом вида `v1.3.2` (история — в [CHANGELOG.md](CHANGELOG.md));
@@ -49,7 +53,7 @@ Insight и Zephyr используют те же `JIRA_*`, отдельных п
 
 | Ref | Пример `args` | Когда использовать |
 |-----|---------------|-------------------|
-| диапазон `v1.x` | `["-y", "github:CynepHy6/mcp-atlas#semver:^1"]` | по умолчанию; при старте MCP подтягивает максимальный git-тег `v1.x` |
+| диапазон `v1.x` | `["-y", "github:CynepHy6/mcp-atlas#semver:^1"]` | при старте MCP подтягивает максимальный git-тег `v1.x` |
 | конкретный тег | `["-y", "github:CynepHy6/mcp-atlas#v1.3.2"]` | зафиксировать версию |
 | exact semver | `["-y", "github:CynepHy6/mcp-atlas#semver:1.3.2"]` | то же, через semver (ищет тег `v1.3.2`) |
 
