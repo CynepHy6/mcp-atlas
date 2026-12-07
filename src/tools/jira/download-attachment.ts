@@ -4,6 +4,7 @@ import axios from "axios";
 import { Version2Client } from "jira.js/version2";
 import { z } from "zod";
 import { JiraConfig } from "../../clients/jira-client.js";
+import { isJiraBearerHost } from "../../utils/jira-auth.js";
 import { validateJiraConfig } from "../../utils/validation.js";
 
 export const downloadAttachmentSchema = {
@@ -71,7 +72,7 @@ function buildAuthHeaders(config: JiraConfig): Record<string, string> {
         Accept: "application/json",
     };
     if (config.apiToken) {
-        if (config.host.includes("skyeng.link")) {
+        if (isJiraBearerHost(config.host)) {
             // Jira Server/Data Center — PAT as Bearer.
             headers.Authorization = `Bearer ${config.apiToken}`;
         } else {

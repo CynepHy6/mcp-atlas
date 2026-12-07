@@ -373,7 +373,7 @@ describe("Confluence Tools", () => {
         });
 
         it("should validate configuration before create", async () => {
-            const invalidConfig = { ...mockConfig, username: "" };
+            const invalidConfig = { ...mockConfig, host: "" };
 
             const handler = createConfluencePageHandler(
                 confluenceClient,
@@ -624,7 +624,7 @@ describe("Confluence Tools", () => {
         });
 
         it("should validate configuration before update", async () => {
-            const invalidConfig = { ...mockConfig, username: "" };
+            const invalidConfig = { ...mockConfig, host: "" };
 
             const handler = editConfluencePageHandler(
                 confluenceClient,
@@ -1316,7 +1316,7 @@ describe("Confluence Tools", () => {
         });
 
         it("should validate configuration", async () => {
-            const invalidConfig = { ...mockConfig, username: "" };
+            const invalidConfig = { ...mockConfig, host: "" };
 
             const handler = getConfluencePageHandler(
                 confluenceClient,

@@ -1,6 +1,6 @@
 {
     "name": "@cynephy6/mcp-atlas",
-    "version": "1.11.1",
+    "version": "1.11.2",
     "description": "MCP server for Jira, Confluence, Insight (Assets), and Zephyr Scale",
     "repository": {
         "type": "git",

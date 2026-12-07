@@ -1,4 +1,5 @@
 import { Version2Client } from "jira.js/version2";
+import { isJiraBearerHost } from "../utils/jira-auth.js";
 
 // Jira client configuration
 export interface JiraConfig {
@@ -23,7 +24,7 @@ export const createJiraClient = (config: JiraConfig): Version2Client => {
     let authentication: any;
 
     if (config.apiToken) {
-        if (host.includes("skyeng.link")) {
+        if (isJiraBearerHost(host)) {
             // Jira Server/Data Center with Personal Access Token using Bearer
             console.error(
                 `Using Personal Access Token with Bearer for Jira Server: ${config.username}`

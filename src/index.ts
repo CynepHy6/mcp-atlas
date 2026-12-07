@@ -179,7 +179,7 @@ const zephyrTests = createConfiguredZephyrTestsClient();
 const server = new McpServer(
     {
         name: "jira-confluence-mcp",
-        version: "1.11.1",
+        version: "1.11.2",
     },
     {
         capabilities: {

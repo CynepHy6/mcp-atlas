@@ -30,10 +30,10 @@ MCP-сервер для **Jira**, **Confluence**, **Insight (Assets)** и **Zeph
 | Переменная | Нужна для | Примечание |
 |------------|-----------|------------|
 | `JIRA_HOST` | Jira, Insight, Zephyr | URL инстанса Jira |
-| `JIRA_USERNAME` | Jira, Insight, Zephyr | Логин или email (Cloud) |
+| `JIRA_USERNAME` | Jira, Insight, Zephyr | Логин или email (Cloud). С PAT на Jira Server/DC (`*.skyeng.link`, Bearer) не нужен |
 | `JIRA_API_TOKEN` | Jira, Insight, Zephyr | PAT Jira (отдельный от Confluence) |
 | `CONFLUENCE_HOST` | Confluence | URL инстанса Confluence |
-| `CONFLUENCE_USERNAME` | Confluence | Если не задан — берётся `JIRA_USERNAME` |
+| `CONFLUENCE_USERNAME` | Confluence | Если не задан — берётся `JIRA_USERNAME`. С `CONFLUENCE_API_TOKEN` (Bearer) не нужен |
 | `CONFLUENCE_API_TOKEN` | Confluence | PAT Confluence (создаётся отдельно от Jira) |
 
 Insight и Zephyr используют те же `JIRA_*`, отдельных переменных нет. **`JIRA_API_TOKEN` и `CONFLUENCE_API_TOKEN` — разные токены** (даже на одном домене Server/DC); логин можно указать один и тот же.
