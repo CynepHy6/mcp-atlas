@@ -1,5 +1,7 @@
 // Функции валидации конфигурации для Jira и Confluence
 
+import { isJiraBearerHost } from "./jira-auth.js";
+
 export interface JiraConfig {
     host: string;
     username: string;
@@ -16,7 +18,9 @@ export interface ConfluenceConfig {
 
 export function validateJiraConfig(config: JiraConfig): string | null {
     if (!config.host) return "JIRA_HOST environment variable is not set";
-    if (!config.username)
+    // Bearer PAT (Server/DC) логин не использует — требовать его только для Basic Auth.
+    const bearer = Boolean(config.apiToken) && isJiraBearerHost(config.host);
+    if (!config.username && !bearer)
         return "JIRA_USERNAME environment variable is not set (should be your email)";
 
     // Check if either password or API token is provided
@@ -39,7 +43,8 @@ export function validateConfluenceConfig(
     config: ConfluenceConfig
 ): string | null {
     if (!config.host) return "CONFLUENCE_HOST environment variable is not set";
-    if (!config.username)
+    // С API-токеном клиент Confluence шлёт Bearer без логина (src/clients/confluence-client.ts).
+    if (!config.username && !config.apiToken)
         return "CONFLUENCE_USERNAME environment variable is not set (should be your email)";
 
     if (!config.password && !config.apiToken) {

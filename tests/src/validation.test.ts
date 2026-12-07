@@ -98,9 +98,57 @@ describe("Configuration Validation", () => {
             const result = validateJiraConfig(config);
             expect(result).toBeNull();
         });
+
+        it("should accept a Server/DC PAT without username (Bearer auth)", () => {
+            const config: JiraConfig = {
+                host: "https://jira.skyeng.link",
+                username: "",
+                password: "",
+                apiToken: "pat",
+            };
+
+            expect(validateJiraConfig(config)).toBeNull();
+        });
+
+        it("should still require username for an API token on a non-Bearer host", () => {
+            const config: JiraConfig = {
+                host: "https://jira.company.com",
+                username: "",
+                password: "",
+                apiToken: "token",
+            };
+
+            expect(validateJiraConfig(config)).toBe(
+                "JIRA_USERNAME environment variable is not set (should be your email)"
+            );
+        });
+
+        it("should still require username for password auth on a Bearer host", () => {
+            const config: JiraConfig = {
+                host: "https://jira.skyeng.link",
+                username: "",
+                password: "secret",
+                apiToken: undefined,
+            };
+
+            expect(validateJiraConfig(config)).toBe(
+                "JIRA_USERNAME environment variable is not set (should be your email)"
+            );
+        });
     });
 
     describe("Confluence Configuration Validation", () => {
+        it("should accept an API token without username (Bearer auth)", () => {
+            const config: ConfluenceConfig = {
+                host: "https://confluence.skyeng.link",
+                username: "",
+                password: "",
+                apiToken: "pat",
+            };
+
+            expect(validateConfluenceConfig(config)).toBeNull();
+        });
+
         it("should validate complete Confluence config", () => {
             const config: ConfluenceConfig = {
                 host: "https://company.atlassian.net",

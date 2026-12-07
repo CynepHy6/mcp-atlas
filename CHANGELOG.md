@@ -2,6 +2,12 @@
 
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/); нумерация версий — [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [1.11.2] - 2026-12-07
+
+### Исправлено
+
+- Проверка конфигурации больше не требует логин, когда он не уходит в запрос: `JIRA_USERNAME` — при PAT на Jira Server/DC (`*.skyeng.link`, Bearer), `CONFLUENCE_USERNAME` — при `CONFLUENCE_API_TOKEN` (Bearer). Раньше вызовы Jira, Insight, Zephyr и Confluence без логина отвечали `Configuration error`, хотя клиент аутентифицируется одним токеном. Для Basic Auth (Atlassian Cloud, пароль) логин по-прежнему обязателен. Хост с Bearer определяет общий `isJiraBearerHost` (`src/utils/jira-auth.ts`) по hostname: `skyeng.link` и его поддомены в любом регистре, с портом и без схемы; подстрока в пути или чужом домене (`jira.skyeng.link.example.org`) Bearer больше не включает. Им же пользуются клиент Jira и `download-attachment`.
+
 ## [1.11.0] - 2026-11-14
 
 ### Добавлено
